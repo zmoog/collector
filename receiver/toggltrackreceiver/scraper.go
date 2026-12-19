@@ -5,6 +5,12 @@ import (
 	"go.uber.org/zap"
 )
 
+func init() {
+	// The client writes plain text directly to stderr. Use the Collector's
+	// configured logger for scrape results and errors instead.
+	toggl.DisableLog()
+}
+
 func NewScraper(apiToken string, logger *zap.Logger) *accountScraper {
 	session := toggl.OpenSession(apiToken)
 
