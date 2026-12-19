@@ -1,6 +1,17 @@
 # Upgrading OpenTelemetry
 
-## Current upgrade (2026-10-27)
+## Current upgrade (2026-12-19)
+
+- Collector and contrib: v0.167.0, including builder and mdatagen; stable
+  Collector modules: v1.73.0; Go SDK: v1.48.0.
+- The Basic Auth extension registers the canonical `basic_auth` name and
+  preserves the deprecated `basicauth` alias.
+- Image publishing uses standalone ko v0.19.2 so Collector dependencies do
+  not affect the publishing CLI. `make service` now requires `ko` on `PATH`.
+- For rollout, validate the rendered Ops chart and monitor Elasticsearch
+  export: contrib v0.166.0 broadened the default retry policy.
+
+## Previous upgrade (2026-10-27)
 
 | Family | Before | After |
 | --- | --- | --- |

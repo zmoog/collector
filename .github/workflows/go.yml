@@ -16,6 +16,23 @@ on:
     branches: [ main ]
 
 jobs:
+  linux-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.work
+      - name: Build Collector for Linux
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: ${{ matrix.arch }}
+        run: go build -o "$RUNNER_TEMP/collector" ./collector
+
   # Detect the modules in the receiver directory
   # From https://github.com/golangci/golangci-lint-action?tab=readme-ov-file#how-to-use
   detect-modules:
