@@ -72,6 +72,6 @@ run:
 
 .PHONY: service
 service:
-	cd collector && KO_DOCKER_REPO=$(KO_DOCKER_REPO) go tool ko build . \
+	cd collector && KO_DOCKER_REPO=$(KO_DOCKER_REPO) ko build . \
 		--platform=linux/amd64,linux/arm64 \
 		--bare

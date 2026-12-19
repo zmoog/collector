@@ -26,7 +26,7 @@ func TestComponents(t *testing.T) {
 			t.Errorf("exporter %s is not registered", name)
 		}
 	}
-	for _, name := range []string{"basicauth", "health_check"} {
+	for _, name := range []string{"basic_auth", "basicauth", "health_check"} {
 		if factories.Extensions[component.MustNewType(name)] == nil {
 			t.Errorf("extension %s is not registered", name)
 		}

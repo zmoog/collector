@@ -21,17 +21,16 @@ jobs:
         with:
           go-version-file: go.work
 
-      - name: Log in to GHCR
-        run: |
-          go tool ko login ghcr.io \
-            --username ${{ github.actor }} \
-            --password ${{ secrets.GITHUB_TOKEN }}
+      # Keep the publishing CLI out of the Collector workspace module graph.
+      - name: Install ko and log in to GHCR
+        uses: ko-build/setup-ko@d006021bd0c28d1ce33a07e7943d48b079944c8d # v0.9
+        with:
+          version: v0.19.2
 
       - name: Build and push
-        env:
-          KO_DOCKER_REPO: ghcr.io/${{ github.repository_owner }}/collector
+        working-directory: collector
         run: |
-          cd collector && go tool ko build . \
+          ko build . \
             --platform=linux/amd64,linux/arm64 \
             --bare \
             --sbom=none \
