@@ -27,7 +27,7 @@ require (
 	go.opentelemetry.io/collector/processor/batchprocessor v0.167.0
 	go.opentelemetry.io/collector/receiver v1.73.0
 	go.opentelemetry.io/collector/service v0.167.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
