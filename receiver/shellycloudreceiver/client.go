@@ -94,7 +94,7 @@ type Temperature struct {
 type Gen1Meter struct {
 	Power   float64 `json:"power"`    // W
 	IsValid bool    `json:"is_valid"`
-	Total   float64 `json:"total"` // Wh
+	Total   float64 `json:"total"` // W·min
 }
 
 type Gen1Relay struct {
