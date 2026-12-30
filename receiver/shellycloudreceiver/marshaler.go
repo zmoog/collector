@@ -68,7 +68,7 @@ func (m *shellyMarshaler) marshalGen1(sm pmetric.ScopeMetrics, d deviceData, cha
 	}
 	meter := d.status.Meters[ch]
 	m.addGaugeFloat(sm, "shelly.switch.power", "Active power", "W", channel, meter.Power, now)
-	m.addSumFloat(sm, "shelly.switch.energy", "Total energy consumed", "Wh", channel, meter.Total, now)
+	m.addSumFloat(sm, "shelly.switch.energy", "Total energy consumed", "Wh", channel, meter.Total/60, now)
 
 	if ch < len(d.status.Relays) {
 		m.addSwitchState(sm, channel, d.status.Relays[ch].IsOn, now)
